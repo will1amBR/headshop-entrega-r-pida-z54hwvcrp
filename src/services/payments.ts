@@ -106,7 +106,7 @@ export async function createMercadoPagoCharge(params: {
   // Emissão de QR Code Pix copia-e-cola formatado
   const mockQrCode = `00020126580014br.gov.bcb.pix0136${params.orderId}-headshop-pagamento5204000053039865802BR5925HEADSHOP ENTREGA RAPIDA6012FLORIANOPOLIS62070503***6304`
 
-  const newPayment = await createPayment({
+  const paymentData: CreatePaymentInput = {
     order: params.orderId,
     gateway: 'mercadopago',
     method: params.method,
@@ -122,11 +122,36 @@ export async function createMercadoPagoCharge(params: {
         ? 'Cobrança gerada via API Mercado Pago'
         : 'Modo Degradação Elegante / Demonstração (Token Mercado Pago pendente de configuração)',
     },
-  })
+  }
+
+  let payment: Payment
+  let isMock = !isReal
+  try {
+    payment = await createPayment(paymentData)
+  } catch (error) {
+    // Visitante sem login não tem permissão para gravar em `payments`. O pedido já foi
+    // salvo; mantemos o QR Code e a equipe registra o pagamento em /admin/financeiro.
+    console.warn('Registro do pagamento não gravado (sem permissão de escrita):', error)
+    const now = new Date().toISOString()
+    payment = {
+      id: `pending-${txid}`,
+      order: params.orderId,
+      gateway: paymentData.gateway,
+      method: paymentData.method,
+      amount: paymentData.amount,
+      status: 'pendente',
+      txid,
+      qr_code: paymentData.qr_code,
+      payload: paymentData.payload,
+      created: now,
+      updated: now,
+    }
+    isMock = true
+  }
 
   return {
-    payment: newPayment,
-    isMock: !isReal,
+    payment,
+    isMock,
     qrCode: mockQrCode,
   }
 }

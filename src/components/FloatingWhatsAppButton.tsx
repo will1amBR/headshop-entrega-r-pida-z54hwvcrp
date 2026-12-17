@@ -148,6 +148,23 @@ export const FloatingWhatsAppButton: React.FC = () => {
         }),
       })
 
+      if (res.status === 401 || res.status === 403) {
+        // Visitante sem login: o atendimento inteligente exige conta. Orienta a usar o WhatsApp.
+        setMessages((prev) => [
+          ...prev,
+          {
+            id: `auth-${Date.now()}`,
+            role: 'assistant',
+            content:
+              'Para usar o atendimento inteligente, faça login — ou me chame direto no WhatsApp!',
+            created: new Date(),
+            checkoutData: null,
+            showWhatsAppCta: true,
+          },
+        ])
+        return
+      }
+
       if (!res.ok) {
         const errorData = await res.json().catch(() => ({}))
         throw new Error(errorData.error || 'Falha ao conversar com o Ali')

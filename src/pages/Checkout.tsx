@@ -485,9 +485,9 @@ export default function CheckoutPage() {
                 <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-lg flex items-start gap-2 text-xs text-amber-800">
                   <Info className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
                   <span>
-                    <strong>Modo Demonstração / Pagamento Ágil:</strong> O gateway Mercado Pago
-                    opera em modo transparente. Você também pode avisar a confirmação no WhatsApp
-                    com 1 toque.
+                    <strong>Confirmação manual:</strong> seu pedido foi registrado, mas a
+                    confirmação do pagamento não é automática. Avise no WhatsApp com 1 toque para
+                    agilizar a conferência da nossa equipe.
                   </span>
                 </div>
               )}
