@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-23T21:05:06.312Z",
+  "generatedAt": "2026-12-17T05:21:45.500Z",
   "collections": [
     {
       "name": "users",
@@ -194,11 +194,11 @@
       "name": "orders",
       "type": "base",
       "apiRules": {
-        "list": "",
-        "view": "",
+        "list": "@request.auth.id != null",
+        "view": "@request.auth.id != null",
         "create": "",
-        "update": "",
-        "delete": ""
+        "update": "@request.auth.id != null",
+        "delete": "@request.auth.id != null"
       },
       "fields": [
         {
@@ -557,11 +557,11 @@
       "name": "payments",
       "type": "base",
       "apiRules": {
-        "list": "",
-        "view": "",
-        "create": "",
-        "update": "",
-        "delete": ""
+        "list": "@request.auth.id != null",
+        "view": "@request.auth.id != null",
+        "create": "@request.auth.id != null",
+        "update": "@request.auth.id != null",
+        "delete": "@request.auth.id != null"
       },
       "fields": [
         {

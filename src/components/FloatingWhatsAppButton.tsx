@@ -140,6 +140,7 @@ export const FloatingWhatsAppButton: React.FC = () => {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...(pb.authStore.token ? { Authorization: `Bearer ${pb.authStore.token}` } : {}),
         },
         body: JSON.stringify({
           message: text,
